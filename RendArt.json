@@ -1,0 +1,1370 @@
+{
+  "id": "dd05e968-b6be-4fe7-848c-ae3a234016c7",
+  "revision": 0,
+  "last_node_id": 25,
+  "last_link_id": 48,
+  "nodes": [
+    {
+      "id": 9,
+      "type": "EmptyLatentImage",
+      "pos": [
+        -828.8529052734375,
+        -290.8928527832031
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 15
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 16
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "EmptyLatentImage",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        512,
+        512,
+        1
+      ]
+    },
+    {
+      "id": 11,
+      "type": "VAEDecode",
+      "pos": [
+        -499.04498291015625,
+        33.03295135498047
+      ],
+      "size": [
+        253.98069763183594,
+        46
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 18
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            20,
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "VAEDecode",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 16,
+      "type": "PreviewImage",
+      "pos": [
+        -499.0402526855469,
+        127.51136779785156
+      ],
+      "size": [
+        258.8936462402344,
+        246
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 24
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.48",
+        "Node name for S&R": "PreviewImage",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 8,
+      "type": "CLIPTextEncode",
+      "pos": [
+        -830.6395263671875,
+        -340.91558837890625
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 12
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 43
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "title": "Negative",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "CLIPTextEncode",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 6,
+      "type": "LoRA Stacker",
+      "pos": [
+        -840.1700439453125,
+        -246.05445861816406
+      ],
+      "size": [
+        286.07879638671875,
+        226
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "lora_stack",
+          "shape": 7,
+          "type": "LORA_STACK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LORA_STACK",
+          "type": "LORA_STACK",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "efficiency-nodes-comfyui",
+        "ver": "1.0.8",
+        "Node name for S&R": "LoRA Stacker",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "simple",
+        3,
+        "SDXL\\add-detail-xl.safetensors",
+        1,
+        1,
+        1,
+        "SDXL\\Midjourney5.safetensors",
+        0.9700000000000002,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1,
+        "None",
+        1,
+        1,
+        1
+      ],
+      "color": "#222233",
+      "bgcolor": "#333355",
+      "shape": 1
+    },
+    {
+      "id": 10,
+      "type": "CR SDXL Aspect Ratio",
+      "pos": [
+        -840.1177978515625,
+        25.078845977783203
+      ],
+      "size": [
+        283.39898681640625,
+        278
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            15
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            16
+          ]
+        },
+        {
+          "name": "upscale_factor",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "links": [
+            17
+          ]
+        },
+        {
+          "name": "empty_latent",
+          "type": "LATENT",
+          "links": null
+        },
+        {
+          "name": "show_help",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI_Comfyroll_CustomNodes",
+        "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
+        "Node name for S&R": "CR SDXL Aspect Ratio",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        1024,
+        1024,
+        "1:1 square 1024x1024",
+        "Off",
+        1,
+        1
+      ]
+    },
+    {
+      "id": 15,
+      "type": "LayersSaver - Save Layer From Images",
+      "pos": [
+        -837.387939453125,
+        349.5335388183594
+      ],
+      "size": [
+        288.1060485839844,
+        58
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "input_image",
+          "type": "IMAGE",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "layers",
+          "type": "IMAGE",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-layers",
+        "ver": "1.0.0",
+        "Node name for S&R": "LayersSaver - Save Layer From Images",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "D:\\AI\\ComfyUI_windows_portable\\ComfyUI\\output\\Layers"
+      ]
+    },
+    {
+      "id": 25,
+      "type": "DisplayValue",
+      "pos": [
+        -1205.8309326171875,
+        129.88291931152344
+      ],
+      "size": [
+        334.0424499511719,
+        269.26641845703125
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "link": 48
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Negative Debug Display",
+      "properties": {
+        "cnr_id": "comfyui-display-value",
+        "ver": "1.0.3",
+        "widget_ue_connectable": {},
+        "Node name for S&R": "DisplayValue",
+        "preview": "low quality, blurry, deformed, distorted, amateur, 2D, painting, drawing, illustration, cartoon, sketch, CGI artifacts, render noise, fireflies, light leaks, polygon stretching, UV seams, texture stretching, floating geometry, intersecting meshes, z-fighting, unrealistic lighting, flat shading, bad topology, compression artifacts, pixelated, jagged edges, cheap appearance, poor materials, bad proportions, unrealistic textures, amateur lighting, GI flickering, light cache artifacts"
+      },
+      "widgets_values": [
+        "low quality, blurry, deformed, distorted, amateur, 2D, painting, drawing, illustration, cartoon, sketch, CGI artifacts, render noise, fireflies, light leaks, polygon stretching, UV seams, texture stretching, floating geometry, intersecting meshes, z-fighting, unrealistic lighting, flat shading, bad topology, compression artifacts, pixelated, jagged edges, cheap appearance, poor materials, bad proportions, unrealistic textures, amateur lighting, GI flickering, light cache artifacts"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 18,
+      "type": "DisplayValue",
+      "pos": [
+        -1210.564697265625,
+        -218.12696838378906
+      ],
+      "size": [
+        334.0424499511719,
+        269.26641845703125
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "*",
+          "link": 44
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Positive Debug Display",
+      "properties": {
+        "cnr_id": "comfyui-display-value",
+        "ver": "1.0.3",
+        "Node name for S&R": "DisplayValue",
+        "widget_ue_connectable": {},
+        "preview": "(modern product, watch:1.8), (studio:1.5), Redshift render engine, Ultra Quality quality, 512 samples, Product Showcase lighting setup, 6500K color temperature, PBR Metallic material: realistic material properties, Detail Macro camera angle, 100mm Macro focal length, Medium f/2.8 depth of field, Rule of Thirds composition, Infinity Curve stage setup, Fabric Backdrop background, Volumetric Fog atmospheric effects, Micro-Detail geometry, 4K textures, normal mapping, Product Catalog color grading, bloom effect:0.10, photorealistic:2.5, high detail:1.2, professional photography, commercial quality, premium commercial photography aesthetic, magazine-quality styling, professional arrangement, (dust particles:0.10)"
+      },
+      "widgets_values": [
+        "(modern product, watch:1.8), (studio:1.5), Redshift render engine, Ultra Quality quality, 512 samples, Product Showcase lighting setup, 6500K color temperature, PBR Metallic material: realistic material properties, Detail Macro camera angle, 100mm Macro focal length, Medium f/2.8 depth of field, Rule of Thirds composition, Infinity Curve stage setup, Fabric Backdrop background, Volumetric Fog atmospheric effects, Micro-Detail geometry, 4K textures, normal mapping, Product Catalog color grading, bloom effect:0.10, photorealistic:2.5, high detail:1.2, professional photography, commercial quality, premium commercial photography aesthetic, magazine-quality styling, professional arrangement, (dust particles:0.10)"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 3,
+      "type": "CLIPSetLastLayer",
+      "pos": [
+        -1210.109130859375,
+        -338.3104248046875
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "CLIPSetLastLayer",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        -2
+      ]
+    },
+    {
+      "id": 13,
+      "type": "Text Multiline",
+      "pos": [
+        -1204.2672119140625,
+        457.6221008300781
+      ],
+      "size": [
+        954.0208740234375,
+        137.2716522216797
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            45
+          ]
+        }
+      ],
+      "title": "Suject Prompt",
+      "properties": {
+        "cnr_id": "was-node-suite-comfyui",
+        "ver": "1.0.2",
+        "Node name for S&R": "Text Multiline",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "modern product, watch"
+      ]
+    },
+    {
+      "id": 14,
+      "type": "Text Multiline",
+      "pos": [
+        -1197.8338623046875,
+        639.7234497070312
+      ],
+      "size": [
+        457.306884765625,
+        118.31991577148438
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            47
+          ]
+        }
+      ],
+      "title": "Details Prompt",
+      "properties": {
+        "cnr_id": "was-node-suite-comfyui",
+        "ver": "1.0.2",
+        "Node name for S&R": "Text Multiline",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "realistic material properties"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 2,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        -1214.398681640625,
+        -500.42620849609375
+      ],
+      "size": [
+        270,
+        98
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            2,
+            9
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "CheckpointLoaderSimple",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "juggernautXL_ragnarokBy.safetensors"
+      ]
+    },
+    {
+      "id": 12,
+      "type": "SaveImage",
+      "pos": [
+        -211.3028564453125,
+        -503.98321533203125
+      ],
+      "size": [
+        1094.7998046875,
+        1246.76171875
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 20
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "ComfyUI"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "KSampler",
+      "pos": [
+        -505.33929443359375,
+        -497.1547546386719
+      ],
+      "size": [
+        270,
+        474
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 3
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 13
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "KSampler",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        980918932772172,
+        "randomize",
+        30,
+        6,
+        "dpmpp_2m",
+        "karras",
+        1
+      ]
+    },
+    {
+      "id": 7,
+      "type": "CR Apply LoRA Stack",
+      "pos": [
+        -835.1061401367188,
+        -497.249755859375
+      ],
+      "size": [
+        199.95663452148438,
+        66
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 9
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 8
+        },
+        {
+          "name": "lora_stack",
+          "type": "LORA_STACK",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": null
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            10,
+            12
+          ]
+        },
+        {
+          "name": "show_help",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI_Comfyroll_CustomNodes",
+        "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
+        "Node name for S&R": "CR Apply LoRA Stack",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [
+        -831.8202514648438,
+        -385.0687561035156
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 10
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 42
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "Positive",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "CLIPTextEncode",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 21,
+      "type": "Text Multiline",
+      "pos": [
+        -711.806640625,
+        637.3455200195312
+      ],
+      "size": [
+        453.2881774902344,
+        117.76124572753906
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            46
+          ]
+        }
+      ],
+      "title": "Environment Prompt",
+      "properties": {
+        "cnr_id": "was-node-suite-comfyui",
+        "ver": "1.0.2",
+        "Node name for S&R": "Text Multiline",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "studio"
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 24,
+      "type": "RendArtUltimateNode",
+      "pos": [
+        -1649.0916748046875,
+        -499.57086181640625
+      ],
+      "size": [
+        415.6939697265625,
+        1259.0926513671875
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "core_subject",
+          "type": "STRING",
+          "widget": {
+            "name": "core_subject"
+          },
+          "link": 45
+        },
+        {
+          "name": "environment",
+          "type": "STRING",
+          "widget": {
+            "name": "environment"
+          },
+          "link": 46
+        },
+        {
+          "name": "material_details",
+          "type": "STRING",
+          "widget": {
+            "name": "material_details"
+          },
+          "link": 47
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "STRING",
+          "links": [
+            42,
+            44
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "STRING",
+          "links": [
+            43,
+            48
+          ]
+        }
+      ],
+      "properties": {
+        "widget_ue_connectable": {},
+        "Node name for S&R": "RendArtUltimateNode"
+      },
+      "widgets_values": [
+        "Product Design",
+        true,
+        "modern product",
+        1.8,
+        "studio environment",
+        1.5,
+        "Redshift",
+        "Ultra Quality",
+        512,
+        "Product Showcase",
+        0,
+        6500,
+        "PBR Metallic",
+        "realistic surface properties",
+        false,
+        "Detail Macro",
+        "100mm Macro",
+        "Medium f/2.8",
+        "Rule of Thirds",
+        "Infinity Curve",
+        "Fabric Backdrop",
+        "Volumetric Fog",
+        "Micro-Detail",
+        "4K",
+        false,
+        true,
+        "Product Catalog",
+        0.1,
+        0,
+        2.5,
+        1.2,
+        0.1,
+        "premium commercial photography",
+        "None",
+        "Editorial",
+        1,
+        false,
+        false,
+        "Enter custom prompt formula here to override generated output..."
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      1,
+      3,
+      0,
+      "CLIP"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      5,
+      0,
+      4,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      6,
+      0,
+      7,
+      2,
+      "LORA_STACK"
+    ],
+    [
+      8,
+      3,
+      0,
+      7,
+      1,
+      "CLIP"
+    ],
+    [
+      9,
+      2,
+      0,
+      7,
+      0,
+      "MODEL"
+    ],
+    [
+      10,
+      7,
+      1,
+      5,
+      0,
+      "CLIP"
+    ],
+    [
+      12,
+      7,
+      1,
+      8,
+      0,
+      "CLIP"
+    ],
+    [
+      13,
+      8,
+      0,
+      4,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      14,
+      9,
+      0,
+      4,
+      3,
+      "LATENT"
+    ],
+    [
+      15,
+      10,
+      0,
+      9,
+      0,
+      "INT"
+    ],
+    [
+      16,
+      10,
+      1,
+      9,
+      1,
+      "INT"
+    ],
+    [
+      17,
+      10,
+      3,
+      9,
+      2,
+      "INT"
+    ],
+    [
+      18,
+      4,
+      0,
+      11,
+      0,
+      "LATENT"
+    ],
+    [
+      19,
+      2,
+      2,
+      11,
+      1,
+      "VAE"
+    ],
+    [
+      20,
+      11,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      23,
+      11,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      24,
+      15,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      42,
+      24,
+      0,
+      5,
+      1,
+      "STRING"
+    ],
+    [
+      43,
+      24,
+      1,
+      8,
+      1,
+      "STRING"
+    ],
+    [
+      44,
+      24,
+      0,
+      18,
+      0,
+      "*"
+    ],
+    [
+      45,
+      13,
+      0,
+      24,
+      0,
+      "STRING"
+    ],
+    [
+      46,
+      21,
+      0,
+      24,
+      1,
+      "STRING"
+    ],
+    [
+      47,
+      14,
+      0,
+      24,
+      2,
+      "STRING"
+    ],
+    [
+      48,
+      24,
+      1,
+      25,
+      0,
+      "*"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "ds": {
+      "scale": 0.6319215727221198,
+      "offset": [
+        1729.5341740255562,
+        484.07035277428844
+      ]
+    },
+    "frontendVersion": "1.23.4",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
